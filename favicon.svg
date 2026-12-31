@@ -6,7 +6,7 @@
             <stop offset="100%" stop-color="#0b0818" />
         </linearGradient>
         <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#d5a6ff" stop-opacity="0.52" />
+            <stop offset="0%" stop-color="#d5a6ff" stop-opacity="0.48" />
             <stop offset="100%" stop-color="#d5a6ff" stop-opacity="0" />
         </radialGradient>
         <linearGradient id="moon" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
@@ -14,23 +14,19 @@
             <stop offset="60%" stop-color="#ffe1ad" />
             <stop offset="100%" stop-color="#f7b7d7" />
         </linearGradient>
-        <mask id="crescent">
-            <rect width="64" height="64" fill="#fff" />
-            <circle cx="40" cy="25" r="14.5" fill="#000" />
-        </mask>
     </defs>
 
     <!-- Cosmic rounded tile -->
-    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#c792ff" stroke-opacity="0.32" stroke-width="1.5" />
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#c792ff" stroke-opacity="0.36" stroke-width="1.5" />
 
     <!-- Soft ambient halo -->
     <circle cx="32" cy="33" r="22" fill="url(#glow)" />
 
-    <!-- Crescent moon -->
-    <circle cx="31" cy="33" r="16.5" fill="url(#moon)" mask="url(#crescent)" />
+    <!-- Crescent moon (pure path, no mask dependency) -->
+    <path d="M 28.49 16.19 A 17.0 17.0 0 1 0 47.40 37.47 A 14.5 14.5 0 0 1 28.49 16.19 Z" fill="url(#moon)" />
 
     <!-- Tiny dot stars -->
-    <circle cx="46.5" cy="18" r="2.2" fill="#ffd9a0" />
-    <circle cx="49" cy="43" r="1.6" fill="#f7b7d7" />
-    <circle cx="17" cy="19" r="1.4" fill="#e2c5ff" fill-opacity="0.85" />
+    <circle cx="46.5" cy="18" r="2.6" fill="#ffd9a0" />
+    <circle cx="49" cy="43" r="2.0" fill="#f7b7d7" />
+    <circle cx="17" cy="19" r="1.8" fill="#e2c5ff" fill-opacity="0.88" />
 </svg>
