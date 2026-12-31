@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#140e28">
-    <title>Neeru's Little Universe ✨</title>
+    <title>Neeru's Little Universe</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2214,7 +2214,7 @@
             </div>
 
             <button type="submit" class="btn lock-submit" id="lock-submit">
-                Unlock universe ✨
+                Unlock universe
             </button>
 
             <label class="lock-remember">
@@ -2256,7 +2256,7 @@
             </div>
 
             <div class="hero-item hero-emblem-wrap" style="--i:1">
-                <button type="button" class="hero-emoji" id="hero-emoji" aria-label="Tap for extra sparkles" title="Tap me for sparkles!">🌙✨</button>
+                <button type="button" class="hero-emoji" id="hero-emoji" aria-label="Tap for extra sparkles" title="Tap me for sparkles!">🌙</button>
             </div>
 
             <h1 class="hero-item" style="--i:2" id="hero-title">Hey, Neeru!</h1>
@@ -2276,7 +2276,7 @@
             </p>
 
             <div class="hero-item" style="--i:6">
-                <span class="hand visit-note" id="visit-note">psst... tap anything sparkly ✨</span>
+                <span class="hand visit-note" id="visit-note">psst... tap anything sparkly</span>
             </div>
 
             <div class="hero-item" style="--i:7; margin-top:14px;">
@@ -2338,7 +2338,7 @@
 
                             <div class="letter-sign">
                                 <small>Consider this my very subtle application,</small>
-                                <span id="letter-signature">Your Future BF ✨</span>
+                                <span id="letter-signature">Your Future BF</span>
                             </div>
 
                             <div class="letter-ps" id="letter-ps">
@@ -2520,7 +2520,7 @@
                 </p>
 
                 <button type="button" class="btn gift-trigger" id="surprise-btn">
-                    Open your surprise ✨
+                    Open your surprise
                 </button>
             </div>
 
@@ -2552,7 +2552,7 @@
 
                         <div class="surprise-line" style="--d:6; margin-top:14px;">
                             <button type="button" class="btn ghost" id="replay-confetti">
-                                Replay the sparkles ✨
+                                Replay the sparkles
                             </button>
                         </div>
 
@@ -2580,7 +2580,7 @@
 
 
         <footer class="footer">
-            <span class="hand">Definitely trying to impress you ✨</span>
+            <span class="hand">Definitely trying to impress you</span>
             <span id="footer-copy">Built for Neeru · Powered by effort, stardust &amp; snacks</span>
             <div>
                 <button type="button" class="relock-btn" id="relock-btn">🔒 Lock again</button>
@@ -2598,7 +2598,7 @@
         ============================================================== */
         const PERSONAL = {
             name: "Neeru",
-            signature: "Your Future BF ✨",
+            signature: "Your Future BF",
             letterPS: "P.S. Go drink a sip of water right now. Yes, right now.",
             footerNote: "Built for Neeru · Powered by effort, stardust & snacks",
 
@@ -2700,11 +2700,11 @@
                 "A giant virtual hug has arrived. No returns, only warmth. 💜",
                 "Hug level: bear-sized. Effort level: dangerously high. 🐻",
                 "Wrapping you in the coziest imaginary blanket known to humanity. ☁️",
-                "Incoming squeeze! Warning: side effects include smiling slightly. ✨"
+                "Incoming squeeze! Warning: side effects include smiling slightly."
             ],
 
             reminders: [
-                "✨ You don't have to have everything figured out.",
+                "☁️ You don't have to have everything figured out.",
                 "🌷 Rest is productive too. Take that break.",
                 "🌙 You have made it through hard days before.",
                 "💜 Your laugh makes ordinary moments better.",
@@ -2726,7 +2726,7 @@
                     sign: "— seriously impressed by you"
                 },
                 {
-                    icon: "✨",
+                    icon: "🍿",
                     title: "Open when bored",
                     note: "Quick mission: drink water, stretch your shoulders, text me something completely random, and treat yourself to a snack.",
                     sign: "— waiting for that text"
@@ -3046,7 +3046,7 @@
             if (visits > 1) {
                 visitNote.textContent = `welcome back! visit #${visits} — glad you're here 💜`;
             } else {
-                visitNote.textContent = "psst... tap the moon or open the wax seal ✨";
+                visitNote.textContent = "psst... tap the moon or open the wax seal";
             }
 
             const heroEmoji = document.getElementById("hero-emoji");
@@ -3054,7 +3054,7 @@
                 heroEmoji.classList.remove("wiggle");
                 void heroEmoji.offsetWidth;
                 heroEmoji.classList.add("wiggle");
-                emitEmojiBurst(heroEmoji, ["✨", "🌙", "💜", "⭐", "🤍"], 9);
+                emitEmojiBurst(heroEmoji, ["🌙", "💜", "⭐", "🤍"], 9);
             });
 
             /* Subtle pointer spotlight on cards */
@@ -3130,7 +3130,7 @@
 
         function openLetter() {
             if (letterStage.classList.contains("is-open")) return;
-            emitEmojiBurst(envelopeCover, ["💌", "✨", "💜", "🌸", "🤍"], 10);
+            emitEmojiBurst(envelopeCover, ["💌", "💜", "🌸", "🤍"], 10);
             letterStage.classList.add("is-open");
             envelopeCover.setAttribute("aria-expanded", "true");
         }
@@ -3281,7 +3281,7 @@
                 moodGrid.querySelectorAll(".mood-btn").forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
                 renderMoodResult(m, true);
-                emitEmojiBurst(btn, [m.emoji, "✨", "💜"], 7);
+                emitEmojiBurst(btn, [m.emoji, "💜", "🤍"], 7);
                 store.set("mood", { emoji: m.emoji, label: m.label, date: formatToday({ day: "numeric", month: "short" }) });
                 lastMoodHint.classList.add("hidden");
             });
@@ -3368,7 +3368,7 @@
             if (isCorrect) {
                 score++;
                 clickedBtn.classList.add("is-correct");
-                emitEmojiBurst(clickedBtn, ["✨", "💚", "🌟"], 7);
+                emitEmojiBurst(clickedBtn, ["💚", "🌟", "🎉"], 7);
             } else {
                 clickedBtn.classList.add("is-wrong");
                 buttons[question.a].classList.add("is-correct");
@@ -3382,7 +3382,7 @@
             });
 
             quizMeterEl.style.width = `${((currentQuestion + 1) / PERSONAL.questions.length) * 100}%`;
-            setQuizResult((isCorrect ? "✨ Nailed it! " : "😄 Nice try! ") + question.why);
+            setQuizResult((isCorrect ? "🎉 Nailed it! " : "😄 Nice try! ") + question.why);
             quizNextBtn.textContent =
                 currentQuestion === PERSONAL.questions.length - 1 ? "See my result →" : "Next question →";
             quizNextBtn.classList.remove("hidden");
@@ -3392,7 +3392,7 @@
             quizStage.classList.add("is-transitioning");
             setTimeout(() => {
                 const total = PERSONAL.questions.length;
-                quizStepEl.textContent = "All done ✨";
+                quizStepEl.textContent = "All done";
                 quizQuestionEl.textContent = "Quiz complete! 🎉";
                 quizOptionsEl.innerHTML = "";
                 quizResultEl.classList.add("hidden");
@@ -3468,7 +3468,7 @@
             void hugStage.offsetWidth;
             hugStage.classList.add("pulsing");
 
-            emitEmojiBurst(hugEmoji, ["💜", "🤍", "✨", "💖", "🌸"], 11);
+            emitEmojiBurst(hugEmoji, ["💜", "🤍", "💖", "🌸"], 11);
 
             let idx = Math.floor(Math.random() * PERSONAL.hugMessages.length);
             if (idx === lastHugIdx) idx = (idx + 1) % PERSONAL.hugMessages.length;
@@ -3478,7 +3478,7 @@
             if (hugCount === 3) {
                 message = "Hug #3! Okay, someone needed extra warmth today — sending a double squeeze. 💜";
             } else if (hugCount === 5) {
-                message = "5 hugs unlocked! Unlimited free refills, lifetime membership active. 🤗✨";
+                message = "5 hugs unlocked! Unlimited free refills, lifetime membership active. 🤗";
             } else if (hugCount === 10) {
                 message = "10 HUGS! That's a certified cuddle champion right there. 🐻💜";
             }
@@ -3566,7 +3566,7 @@
                 savedReminders.delete(reminderIndex);
             } else {
                 savedReminders.add(reminderIndex);
-                emitEmojiBurst(favBtn, ["💜", "✨", "🌷"], 6);
+                emitEmojiBurst(favBtn, ["💜", "🌷", "🤍"], 6);
             }
             store.set("saved_reminders", Array.from(savedReminders));
             syncFavUI();
@@ -3600,7 +3600,7 @@
                 const flipped = btn.classList.toggle("is-flipped");
                 btn.setAttribute("aria-pressed", String(flipped));
                 if (flipped) {
-                    emitEmojiBurst(btn, [card.icon, "✨"], 5);
+                    emitEmojiBurst(btn, [card.icon, "💜"], 5);
                 }
             });
             flipGrid.appendChild(btn);
@@ -3710,7 +3710,7 @@
                 text,
                 date: formatToday({ day: "numeric", month: "short", year: "numeric" })
             });
-            emitEmojiBurst(saveWishBtn, ["📌", "✨", "💜", "💫"], 8);
+            emitEmojiBurst(saveWishBtn, ["📌", "💜", "💫"], 8);
             renderSavedWish();
         });
 
@@ -3855,10 +3855,10 @@
                 }
 
                 lockError.classList.add("is-success");
-                lockError.textContent = `Welcome in, ${PERSONAL.name} ✨`;
+                lockError.textContent = `Welcome in, ${PERSONAL.name}`;
                 lockBadge.textContent = "🔓";
                 lockScreen.classList.add("is-opening");
-                emitEmojiBurst(lockBadge, ["✨", "🌙", "💜", "⭐", "💫"], 10);
+                emitEmojiBurst(lockBadge, ["🌙", "💜", "⭐", "💫"], 10);
                 const rect = lockForm.getBoundingClientRect();
                 launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 75);
 
