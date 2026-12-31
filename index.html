@@ -173,7 +173,7 @@
         }
 
         #fx-canvas {
-            z-index: 40;
+            z-index: 120;
         }
 
         /* ============================================
@@ -1755,7 +1755,7 @@
             left: 0;
             top: 0;
             pointer-events: none;
-            z-index: 60;
+            z-index: 130;
             font-size: 18px;
             will-change: transform, opacity;
             animation: burstFly var(--dur, 900ms) var(--ease-out) forwards;
@@ -1780,7 +1780,7 @@
         .click-spark {
             position: fixed;
             pointer-events: none;
-            z-index: 55;
+            z-index: 125;
             width: 8px;
             height: 8px;
             border-radius: 50%;
@@ -1800,6 +1800,272 @@
                 opacity: 0;
                 transform: translate3d(calc(-50% + var(--tx)), calc(-50% + var(--ty)), 0) scale(0.1);
             }
+        }
+
+        /* ============================================
+           PASSPHRASE LOCK SCREEN (VISUAL GATE)
+        ============================================ */
+
+        body.is-locked {
+            overflow: hidden;
+        }
+
+        body.is-locked .container,
+        body.is-locked .side-nav,
+        body.is-locked .scroll-track {
+            opacity: 0;
+            transform: scale(0.975);
+            filter: blur(10px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .container,
+        .side-nav,
+        .scroll-track {
+            transition:
+                opacity 0.72s var(--ease-out),
+                transform 0.72s var(--ease-out),
+                filter 0.72s var(--ease-out);
+        }
+
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: rgba(9, 7, 20, 0.42);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.62s var(--ease-out), transform 0.62s var(--ease-out), visibility 0.62s;
+        }
+
+        .lock-screen.is-unlocked {
+            opacity: 0;
+            transform: scale(1.045);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .lock-card {
+            position: relative;
+            width: min(100%, 400px);
+            padding: 36px 28px 28px;
+            border-radius: 26px;
+            text-align: center;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border: 1px solid rgba(226, 197, 255, 0.22);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 26px 70px rgba(3, 1, 12, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            animation: lockCardIn 0.7s var(--ease-out);
+        }
+
+        @keyframes lockCardIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .lock-card.shake {
+            animation: lockShake 0.45s var(--ease-out);
+        }
+
+        @keyframes lockShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            18% {
+                transform: translateX(-10px);
+            }
+
+            38% {
+                transform: translateX(9px);
+            }
+
+            58% {
+                transform: translateX(-6px);
+            }
+
+            78% {
+                transform: translateX(4px);
+            }
+        }
+
+        .lock-badge-wrap {
+            position: relative;
+            display: inline-grid;
+            place-items: center;
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 14px;
+        }
+
+        .lock-badge-wrap::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(199, 146, 255, 0.36), rgba(247, 183, 215, 0.14) 55%, transparent 74%);
+            filter: blur(6px);
+            animation: breathe 3.6s ease-in-out infinite;
+        }
+
+        .lock-badge {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            font-size: 32px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(199, 146, 255, 0.14));
+            border: 1px solid rgba(226, 197, 255, 0.34);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.4s var(--ease-spring), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .lock-screen.is-opening .lock-badge {
+            transform: scale(1.18) rotate(-8deg);
+            border-color: rgba(140, 240, 200, 0.72);
+            box-shadow: 0 0 28px rgba(140, 240, 200, 0.45);
+        }
+
+        .lock-card h2 {
+            font-size: 26px;
+            margin: 10px 0 6px;
+        }
+
+        .lock-sub {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0 0 20px;
+        }
+
+        .lock-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 13px 46px 13px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(10, 7, 24, 0.56);
+            color: #fff6ff;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            letter-spacing: 0.4px;
+            text-align: center;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .lock-input::placeholder {
+            color: rgba(213, 194, 236, 0.52);
+            font-size: 13.5px;
+        }
+
+        .lock-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(15, 10, 34, 0.78);
+            box-shadow: 0 0 0 3px rgba(255, 217, 160, 0.16);
+        }
+
+        .lock-eye {
+            position: absolute;
+            right: 8px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .lock-eye:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .lock-submit {
+            width: 100%;
+            margin: 14px 0 0;
+            padding: 13px 18px;
+            font-size: 14px;
+        }
+
+        .lock-remember {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .lock-remember input {
+            accent-color: var(--lavender);
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+
+        .lock-error {
+            min-height: 20px;
+            margin-top: 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--rose-soft);
+            transition: opacity 0.25s ease, color 0.25s ease;
+        }
+
+        .lock-error.is-success {
+            color: var(--mint);
+        }
+
+        .relock-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 12px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .relock-btn:hover {
+            color: var(--lavender-soft);
+            border-color: rgba(226, 197, 255, 0.36);
+            background: rgba(255, 255, 255, 0.08);
         }
 
         /* ============================================
@@ -1897,11 +2163,17 @@
             .aurora-orb {
                 animation: none !important;
             }
+
+            body.is-locked .container,
+            body.is-locked .side-nav,
+            body.is-locked .scroll-track {
+                opacity: 0 !important;
+            }
         }
     </style>
 </head>
 
-<body>
+<body class="is-locked">
 
     <!-- Ambient background layers -->
     <div class="aurora" aria-hidden="true">
@@ -1911,6 +2183,48 @@
     </div>
     <canvas id="star-canvas" aria-hidden="true"></canvas>
     <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Visual Passphrase Lock Screen -->
+    <div class="lock-screen" id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <form class="lock-card" id="lock-form" autocomplete="off" novalidate>
+            <div class="lock-badge-wrap">
+                <div class="lock-badge" id="lock-badge" aria-hidden="true">🔒</div>
+            </div>
+
+            <div class="eyebrow" style="justify-content:center;">Private corner · One person only</div>
+            <h2 id="lock-title">For Neeru's eyes only</h2>
+            <p class="lock-sub" id="lock-sub">Enter the secret passphrase to step inside.</p>
+
+            <div class="lock-field">
+                <input
+                    type="password"
+                    id="lock-input"
+                    class="lock-input"
+                    placeholder="Secret passphrase"
+                    aria-label="Secret passphrase"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false">
+                <button type="button" class="lock-eye" id="lock-eye" aria-label="Show passphrase" aria-pressed="false">
+                    <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+            </div>
+
+            <button type="submit" class="btn lock-submit" id="lock-submit">
+                Unlock universe ✨
+            </button>
+
+            <label class="lock-remember">
+                <input type="checkbox" id="lock-remember" checked>
+                Remember me on this device
+            </label>
+
+            <div class="lock-error" id="lock-error" aria-live="polite"></div>
+        </form>
+    </div>
 
     <!-- Scroll progress thread -->
     <div class="scroll-track" aria-hidden="true">
@@ -2268,6 +2582,9 @@
         <footer class="footer">
             <span class="hand">Definitely trying to impress you ✨</span>
             <span id="footer-copy">Built for Neeru · Powered by effort, stardust &amp; snacks</span>
+            <div>
+                <button type="button" class="relock-btn" id="relock-btn">🔒 Lock again</button>
+            </div>
         </footer>
 
     </main>
@@ -2284,6 +2601,17 @@
             signature: "Your Future BF ✨",
             letterPS: "P.S. Go drink a sip of water right now. Yes, right now.",
             footerNote: "Built for Neeru · Powered by effort, stardust & snacks",
+
+            /* Visual lock screen settings (cute privacy gate for GitHub Pages) */
+            passphrase: "moonlight",
+            lockTitle: "For Neeru's eyes only",
+            lockSubtitle: "Enter the secret passphrase to step inside.",
+            lockWrongMessages: [
+                "Nope, nice try — that's not the secret word.",
+                "Close... okay, not really. Try again?",
+                "Locked tighter than my terrible jokes.",
+                "Not quite! Give it another shot."
+            ],
 
             stats: [
                 { icon: "🧠", name: "Professional overthinker" },
@@ -3387,6 +3715,161 @@
         });
 
         renderSavedWish();
+
+        /* ==============================================================
+           PASSPHRASE LOCK SCREEN LOGIC
+        ============================================================== */
+        (function initLockScreen() {
+            const lockScreen = document.getElementById("lock-screen");
+            const lockForm = document.getElementById("lock-form");
+            const lockBadge = document.getElementById("lock-badge");
+            const lockTitle = document.getElementById("lock-title");
+            const lockSub = document.getElementById("lock-sub");
+            const lockInput = document.getElementById("lock-input");
+            const lockEye = document.getElementById("lock-eye");
+            const eyeIcon = document.getElementById("eye-icon");
+            const lockRemember = document.getElementById("lock-remember");
+            const lockError = document.getElementById("lock-error");
+            const relockBtn = document.getElementById("relock-btn");
+            const mainEl = document.querySelector("main.container");
+            const sideNavEl = document.getElementById("side-nav");
+            const UNLOCK_KEY = "neeru_universe_unlocked";
+
+            lockTitle.textContent = PERSONAL.lockTitle;
+            lockSub.textContent = PERSONAL.lockSubtitle;
+
+            const isAlreadyUnlocked = () => {
+                try {
+                    return (
+                        localStorage.getItem(UNLOCK_KEY) === "1" ||
+                        sessionStorage.getItem(UNLOCK_KEY) === "1"
+                    );
+                } catch {
+                    return false;
+                }
+            };
+
+            const setProtectedInert = (locked) => {
+                [mainEl, sideNavEl].forEach((el) => {
+                    if (!el) return;
+                    if (locked) {
+                        el.setAttribute("inert", "");
+                        el.setAttribute("aria-hidden", "true");
+                    } else {
+                        el.removeAttribute("inert");
+                        el.removeAttribute("aria-hidden");
+                    }
+                });
+            };
+
+            const replayHeroEntrance = () => {
+                document.querySelectorAll(".hero-item").forEach((el) => {
+                    el.style.animation = "none";
+                    void el.offsetWidth;
+                    el.style.animation = "";
+                });
+            };
+
+            const unlockImmediately = () => {
+                document.body.classList.remove("is-locked");
+                lockScreen.classList.add("is-unlocked");
+                lockScreen.setAttribute("aria-hidden", "true");
+                setProtectedInert(false);
+                updateScrollUI();
+            };
+
+            const lockNow = () => {
+                try {
+                    localStorage.removeItem(UNLOCK_KEY);
+                    sessionStorage.removeItem(UNLOCK_KEY);
+                } catch {
+                    /* ignore */
+                }
+                window.scrollTo({ top: 0, behavior: "auto" });
+                lockBadge.textContent = "🔒";
+                lockInput.value = "";
+                lockInput.type = "password";
+                lockEye.setAttribute("aria-pressed", "false");
+                lockEye.setAttribute("aria-label", "Show passphrase");
+                lockError.textContent = "";
+                lockError.classList.remove("is-success");
+                lockScreen.classList.remove("is-unlocked", "is-opening");
+                lockScreen.removeAttribute("aria-hidden");
+                document.body.classList.add("is-locked");
+                setProtectedInert(true);
+                setTimeout(() => lockInput.focus(), 180);
+            };
+
+            if (isAlreadyUnlocked()) {
+                unlockImmediately();
+            } else {
+                setProtectedInert(true);
+                setTimeout(() => lockInput.focus(), 200);
+            }
+
+            lockEye.addEventListener("click", () => {
+                const show = lockInput.type === "password";
+                lockInput.type = show ? "text" : "password";
+                lockEye.setAttribute("aria-pressed", String(show));
+                lockEye.setAttribute("aria-label", show ? "Hide passphrase" : "Show passphrase");
+                eyeIcon.innerHTML = show
+                    ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+                    : '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle>';
+                lockInput.focus();
+            });
+
+            let wrongCount = 0;
+            lockForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const attempt = lockInput.value.trim().toLowerCase();
+                const expected = PERSONAL.passphrase.trim().toLowerCase();
+
+                if (!attempt) {
+                    lockError.classList.remove("is-success");
+                    lockError.textContent = "Type the secret word first.";
+                    lockInput.focus();
+                    return;
+                }
+
+                if (attempt !== expected) {
+                    const msgs = PERSONAL.lockWrongMessages;
+                    lockError.classList.remove("is-success");
+                    lockError.textContent = msgs[wrongCount % msgs.length];
+                    wrongCount++;
+                    lockForm.classList.remove("shake");
+                    void lockForm.offsetWidth;
+                    lockForm.classList.add("shake");
+                    lockInput.select();
+                    return;
+                }
+
+                /* Success! Celebrate and gracefully unlock */
+                try {
+                    if (lockRemember.checked) {
+                        localStorage.setItem(UNLOCK_KEY, "1");
+                    } else {
+                        sessionStorage.setItem(UNLOCK_KEY, "1");
+                    }
+                } catch {
+                    /* ignore */
+                }
+
+                lockError.classList.add("is-success");
+                lockError.textContent = `Welcome in, ${PERSONAL.name} ✨`;
+                lockBadge.textContent = "🔓";
+                lockScreen.classList.add("is-opening");
+                emitEmojiBurst(lockBadge, ["✨", "🌙", "💜", "⭐", "💫"], 10);
+                const rect = lockForm.getBoundingClientRect();
+                launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 75);
+
+                setTimeout(() => {
+                    unlockImmediately();
+                    replayHeroEntrance();
+                }, reducedMotion ? 0 : 460);
+            });
+
+            relockBtn.addEventListener("click", lockNow);
+        })();
     </script>
 
 </body>
