@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Neeru's Little Universe">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3f2168" />
+            <stop offset="55%" stop-color="#191133" />
+            <stop offset="100%" stop-color="#0b0818" />
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d5a6ff" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#d5a6ff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="moon" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
+            <stop offset="0%" stop-color="#fff8e8" />
+            <stop offset="60%" stop-color="#ffe1ad" />
+            <stop offset="100%" stop-color="#f7b7d7" />
+        </linearGradient>
+        <mask id="crescent">
+            <rect width="64" height="64" fill="#fff" />
+            <circle cx="40" cy="25" r="14.5" fill="#000" />
+        </mask>
+    </defs>
+
+    <!-- Cosmic rounded tile -->
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#c792ff" stroke-opacity="0.32" stroke-width="1.5" />
+
+    <!-- Soft ambient halo -->
+    <circle cx="32" cy="33" r="22" fill="url(#glow)" />
+
+    <!-- Crescent moon -->
+    <circle cx="31" cy="33" r="16.5" fill="url(#moon)" mask="url(#crescent)" />
+
+    <!-- Tiny dot stars -->
+    <circle cx="46.5" cy="18" r="2.2" fill="#ffd9a0" />
+    <circle cx="49" cy="43" r="1.6" fill="#f7b7d7" />
+    <circle cx="17" cy="19" r="1.4" fill="#e2c5ff" fill-opacity="0.85" />
+</svg>
